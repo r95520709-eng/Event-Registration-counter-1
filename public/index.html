@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Event Registration Counter - Track and manage event seating metrics">
+    <title>Event Registration Counter</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📌 Event Registration Counter</h1>
+            <p>Track and manage event seating metrics in real-time</p>
+        </header>
+
+        <main>
+            <!-- Event Dashboard Section -->
+            <section class="dashboard">
+                <h2>📊 Event Dashboard</h2>
+                <div id="events-grid" class="events-grid">
+                    <div class="loading">Loading events...</div>
+                </div>
+                <div id="dashboard-error" class="error-message" style="display: none;"></div>
+            </section>
+
+            <!-- Registration Form Section -->
+            <section class="registration-form-section">
+                <h2>📝 Register for Event</h2>
+                <form id="registration-form" class="registration-form">
+                    <div class="form-group">
+                        <label for="event-select">Select Event: <span class="required">*</span></label>
+                        <select id="event-select" required>
+                            <option value="">-- Choose an event --</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="attendee-note">Attendee Note (Optional):</label>
+                        <textarea id="attendee-note" placeholder="Enter any additional notes..." maxlength="500"></textarea>
+                        <small id="char-count">0/500</small>
+                    </div>
+
+                    <button type="submit" class="btn-primary">Register</button>
+                    <div id="form-message" class="message"></div>
+                </form>
+            </section>
+
+            <!-- History Feed Section -->
+            <section class="history-feed-section">
+                <div class="history-header">
+                    <h2>📋 Recent Registrations (Last 10)</h2>
+                    <button id="refresh-btn" class="btn-refresh" title="Refresh logs">🔄 Refresh</button>
+                </div>
+                <div id="history-feed" class="history-feed">
+                    <div class="loading">Loading registration history...</div>
+                </div>
+                <div id="history-error" class="error-message" style="display: none;"></div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 Event Registration Counter | Built with Node.js, Express, and SQLite</p>
+            <p><small>Status: <span id="api-status">🔴 Connecting...</span></small></p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
